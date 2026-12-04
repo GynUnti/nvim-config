@@ -45,6 +45,7 @@ sudo pacman -S --needed --noconfirm \
     fd \
     fzf \
     tree-sitter \
+    tree-sitter-cli \
     xclip \
     unzip \
     tar \
@@ -77,83 +78,6 @@ else
     fi
 fi
 
-# =============================================================================
-# LSP Servers (install via pacman where possible)
-# =============================================================================
-info "Installing LSP servers..."
-
-sudo pacman -S --needed --noconfirm \
-    lua-language-server \
-    pyright \
-    bash-language-server \
-    typescript-language-server \
-    gopls \
-    rust-analyzer
-
-# =============================================================================
-# EFM Formatters & Linters (pacman packages)
-# =============================================================================
-info "Installing EFM formatters and linters from pacman..."
-
-sudo pacman -S --needed --noconfirm \
-    stylua \
-    luacheck \
-    python-black \
-    python-flake8 \
-    shellcheck \
-    shfmt \
-    cpplint \
-    gofumpt \
-    chafa \
-    viu
-
-# =============================================================================
-# EFM tools NOT in official repos (npm / go install)
-# =============================================================================
-info "Installing additional EFM tools via npm / go..."
-
-# Node-based tools (not available in official pacman repos)
-npm_globals=(
-    "prettierd"
-    "eslint_d"
-    "fixjson"
-)
-
-for pkg in "${npm_globals[@]}"; do
-    if ! command -v "$pkg" &>/dev/null; then
-        info "Installing $pkg via npm..."
-        sudo npm install -g "$pkg"
-    else
-        info "$pkg already installed, skipping."
-    fi
-done
-
-# revive (Go linter) — not always in official repos, use go install
-if ! command -v revive &>/dev/null; then
-    info "Installing revive via go install..."
-    go install github.com/mgechev/revive@latest
-    warn "Make sure '\$HOME/go/bin' is in your PATH."
-else
-    info "revive already installed, skipping."
-fi
-
-# =============================================================================
-# Python provider for Neovim (optional but recommended)
-# =============================================================================
-if ! python -c "import pynvim" 2>/dev/null; then
-    info "Installing pynvim (Python provider for Neovim)..."
-    pip install --user pynvim
-else
-    info "pynvim already installed, skipping."
-fi
-
-# =============================================================================
-# Obsidian extras
-# =============================================================================
-if ! command -v arecord &>/dev/null; then
-    info "Installing arecord (for Obsidian audio recording)..."
-    sudo pacman -S --needed --noconfirm alsa-utils
-fi
 
 # =============================================================================
 # Fonts reminder
